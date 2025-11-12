@@ -116,4 +116,35 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+    
+    // Fix for react-native-screens compilation issues
+    implementation("androidx.core:core:1.12.0")
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    implementation("androidx.window:window:1.2.0")
+    implementation("androidx.window:window-core:1.2.0")
+    implementation("androidx.concurrent:concurrent-futures:1.1.0")
+    implementation("androidx.asynclayoutinflater:asynclayoutinflater:1.0.0")
+    implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
+
+    // Add ChoreographerCompat dependency
+    implementation("androidx.legacy:legacy-support-v4:1.0.0")
+    
+    configurations.all {
+        resolutionStrategy {
+            force("androidx.core:core:1.12.0")
+            force("androidx.core:core-ktx:1.12.0")
+            force("org.jetbrains.kotlin:kotlin-stdlib:1.8.20")
+            force("org.jetbrains.kotlin:kotlin-stdlib-common:1.8.20")
+            force("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.20")
+            force("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.20")
+            force("androidx.window:window:1.2.0")
+            force("androidx.window:window-core:1.2.0")
+        }
+        
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
 }
